@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programar con HTML y JavaScript: entradas y condicionales · 3.º ESO</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2a41;--paper:#f3f6fa;--soft:#dfe8f1;--pink:#d81b5a;--teal:#0b7a75;--code:#16212f;--codefg:#e8eef5}
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;margin:0;background:var(--paper);color:var(--ink);font-family:Lexend,system-ui,sans-serif;line-height:1.5;font-size:.95rem}
+code,pre,textarea{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.top{flex:none;background:var(--ink);color:#fff;padding:.5rem 1rem;display:flex;justify-content:space-between;gap:1rem}
+.viewer{flex:1;min-height:0;padding:.6rem .75rem}
+#tut,.carousel-inner,.carousel-item{height:100%}
+.sl{height:100%;overflow:auto;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:1rem 1.25rem;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);gap:1.25rem}
+.sl.two{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}
+.sl.solo{grid-template-columns:1fr}
+@media(max-width:1000px){.sl,.sl.two{grid-template-columns:1fr}.demo{min-height:420px}.fc svg{max-height:340px!important}}
+h1{font-size:2rem;font-weight:700;line-height:1.15}
+h2{font-size:1.35rem;font-weight:700;margin-bottom:.5rem}
+h3{font-size:1rem;font-weight:600;color:var(--teal);margin-top:.8rem}
+.pill{display:inline-block;background:var(--soft);border-radius:99px;padding:.05rem .7rem;font-size:.82rem;margin:.15rem .2rem .15rem 0}
+.tip{border-left:5px solid var(--pink);background:#fdeef3;padding:.45rem .8rem;margin:.7rem 0;border-radius:0 4px 4px 0;font-size:.9rem}
+.ok{border-left-color:var(--teal);background:#e6f4f3}
+pre.c{background:var(--code);color:var(--codefg);padding:.7rem;border-radius:4px;font-size:.8rem;overflow:auto}
+.fc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.fc small{font-weight:600;color:var(--teal);margin-bottom:.2rem}
+.fc svg{width:100%;max-height:100%;min-height:0}
+.demo{display:flex;flex-direction:column;min-height:0}
+.demo textarea{flex:1;min-height:160px;background:var(--code);color:var(--codefg);border:0;border-radius:4px 4px 0 0;padding:.7rem;font-size:.82rem;line-height:1.45;resize:none}
+.demo .bar{flex:none;background:var(--ink);padding:.35rem;display:flex;gap:.5rem}
+.demo iframe{flex:0 0 38%;min-height:150px;width:100%;border:2px solid var(--ink);border-top:0;background:#fff;border-radius:0 0 4px 4px}
+.btn-run{background:var(--pink);color:#fff;border:0;font-weight:600}.btn-run:hover{background:#b8134b;color:#fff}
+.btn-alt{background:transparent;color:#fff;border:1px solid #fff}
+table{font-size:.88rem;margin-bottom:.5rem}th{background:var(--soft)}
+.ctrl{flex:none;background:#fff;border-top:2px solid var(--ink);display:flex;justify-content:center;align-items:center;gap:1rem;padding:.5rem}
+.ctrl button.nav{background:var(--ink);color:#fff;border:0;border-radius:4px;padding:.45rem 1.4rem;font-weight:600}
+.ctrl button.nav:hover{background:var(--teal)}
+.carousel-indicators{position:static;margin:0;gap:4px;width:auto}
+.carousel-indicators [data-bs-target]{width:12px;height:12px;border-radius:50%;background:var(--ink);opacity:.25;border:0}
+.carousel-indicators .active{opacity:1;background:var(--pink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.carousel-item{transition:none!important}}
+.ph{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem;margin:.8rem 0}
+.ph>div{border:2px solid var(--ink);border-radius:6px;padding:.6rem;background:#fff}
+.ph>div.hl{background:#fdeef3;border-color:var(--pink)}
+.ph b{display:block;font-size:1.05rem}.ph em{display:block;font-style:normal;color:var(--teal);font-weight:600;font-size:.82rem;margin:.2rem 0}.ph span{font-size:.85rem}
+@media(max-width:1000px){.ph{grid-template-columns:1fr}}
+a.res{display:inline-block;margin-right:.5rem;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;padding:.4rem 1rem;border-radius:4px;margin:.3rem 0}a.res:hover{background:#b8134b;color:#fff}
+</style>
+</head>
+<body>
+<div class="top"><b>Programar con HTML y JavaScript · Entradas y condicionales</b><span id="count">1 / 15</span></div>
+
+<div class="viewer"><div id="tut" class="carousel slide" data-bs-ride="false" data-bs-touch="false" data-bs-interval="false"><div class="carousel-inner">
+
+<div class="carousel-item active"><div class="sl solo"><div>
+<h1>Pide datos, decide y muestra el resultado con HTML y JavaScript</h1>
+<p>Vas a convertir diagramas de flujo en programas que funcionan en el navegador. Cada ejemplo se puede editar y ejecutar aquí mismo, junto al diagrama que implementa.</p>
+<h3>Al terminar sabrás</h3>
+<ul>
+<li>Preparar un proyecto con Visual Studio Code y sus extensiones.</li>
+<li>Leer datos del usuario con <code>prompt()</code> y convertirlos con <code>Number()</code>.</li>
+<li>Calcular y mostrar resultados con <code>alert()</code> y en la página.</li>
+<li>Decidir con <code>if</code>, <code>else</code>, <code>else if</code>, <code>&amp;&amp;</code> y <code>||</code>.</li>
+<li>Probar tu código en editores online.</li>
+</ul>
+<span class="pill">Tecnología y Digitalización · 3.º ESO</span><span class="pill">HTML</span><span class="pill">JavaScript</span><span class="pill">Pensamiento computacional</span>
+<div class="tip ok">Avanza con las flechas del teclado o con los botones de abajo. Las flechas no cambian de diapositiva mientras escribes en un editor.</div>
+</div></div></div>
+
+<div class="carousel-item"><div class="sl solo"><div>
+<h2>Las fases del proyecto tecnológico, con HTML y JavaScript</h2>
+<p>Programar es un proyecto tecnológico en pequeño. Seguimos las mismas fases del método de proyectos de Tecnología, que coinciden con las del <b>pensamiento de diseño</b> (design thinking).</p>
+<div class="ph">
+<div><b>Empatía</b><em>Identificar la necesidad</em><span>Entender qué necesita el usuario. Ej.: «el cliente compra carpetas y quiere saber cuánto pagará».</span></div>
+<div><b>Definir</b><em>Definir el problema</em><span>Datos de entrada, proceso y salida. Ej.: entra la cantidad, se multiplica por 3 €, sale el total.</span></div>
+<div><b>Idear</b><em>Buscar y diseñar soluciones</em><span>Bocetos y <b>diagrama de flujo</b> en papel o en el bloc de notas, antes de escribir código.</span></div>
+<div class="hl"><b>Prototipar</b><em>Construir la solución</em><span>Se convierte el diagrama en código <b>HTML + JavaScript</b> con VS Code. Es el trabajo de este tutorial.</span></div>
+<div><b>Probar</b><em>Evaluar y mejorar</em><span>Se prueban casos normales y límites (10 y 25 °C, edad 11 y 12) y se corrigen errores.</span></div>
+</div>
+<div class="tip ok"><b>Úsalo en tus retos:</b> escribe en tu cuaderno una línea por fase antes de abrir VS Code. La rúbrica final evalúa el proceso completo, no solo el código.</div>
+</div></div></div>
+
+<div class="carousel-item"><div class="sl two"><div>
+<h2>Instala Visual Studio Code y sus extensiones</h2>
+<ol>
+<li>Instala <b>Visual Studio Code</b> desde code.visualstudio.com.</li>
+<li>Abre el icono de extensiones (cuadraditos, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>), busca cada nombre y pulsa <i>Install</i>.</li>
+<li>Crea una carpeta para tu proyecto y ábrela con <i>Archivo → Abrir carpeta</i>.</li>
+<li>Crea el archivo <code>index.html</code>, escribe <code>!</code> y pulsa <kbd>Tab</kbd>: aparece la estructura básica.</li>
+<li>Botón derecho en el archivo → <i>Open with Live Server</i>. Al guardar con <kbd>Ctrl</kbd>+<kbd>S</kbd> la página se actualiza sola.</li>
+<li>Pulsa <kbd>F12</kbd> en el navegador para ver la consola y los errores.</li>
+</ol>
+</div><div>
+<table class="table table-bordered align-middle">
+<thead><tr><th>Extensión</th><th>Para qué sirve</th></tr></thead>
+<tbody>
+<tr><td><b>Live Server</b> (Ritwick Dey)</td><td>Abre la página y la recarga al guardar. <b>Imprescindible.</b></td></tr>
+<tr><td><b>Spanish Language Pack</b> (Microsoft)</td><td>Menús de VS Code en español.</td></tr>
+<tr><td><b>Auto Rename Tag</b></td><td>Al cambiar una etiqueta de apertura cambia la de cierre.</td></tr>
+<tr><td><b>Prettier - Code formatter</b></td><td>Ordena y sangra el código con un atajo.</td></tr>
+<tr><td><b>Error Lens</b></td><td>Muestra los errores en la misma línea del código.</td></tr>
+<tr><td><b>Material Icon Theme</b></td><td>Iconos por tipo de archivo (opcional).</td></tr>
+</tbody></table>
+<div class="tip">Si no ves el botón de Live Server, comprueba que has abierto una <b>carpeta</b>, no solo un archivo suelto.</div>
+</div></div></div>
+
+<div class="carousel-item"><div class="sl two"><div>
+<h2>Tu primera página: HTML + JavaScript</h2>
+<p>Un archivo <code>index.html</code> tiene dos partes que trabajan juntas:</p>
+<ul>
+<li><b>HTML</b>: lo que se ve (<code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>…).</li>
+<li><b>JavaScript</b>, dentro de <code>&lt;script&gt;</code>: lo que se calcula y decide.</li>
+</ul>
+<p><code>document.getElementById("mensaje")</code> busca la etiqueta con ese <code>id</code> y <code>.innerHTML</code> cambia su contenido.</p>
+<div class="tip ok"><b>Prueba:</b> cambia el nombre por el tuyo y ejecuta. Después pon otro texto en <code>console.log()</code> y mira la consola con F12 en tu navegador.</div>
+</div>
+<div class="demo"><textarea spellcheck="false" aria-label="Código"><!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Mi página</title></head>
+<body>
+  <h1 id="titulo">Mi primera página</h1>
+  <p id="mensaje"></p>
+  <script>
+    let nombre = "Ana";
+    document.getElementById("mensaje").innerHTML = "Bienvenida, " + nombre;
+    console.log("Página cargada");
+  </script>
+</body>
+</html></textarea><div class="bar"><button class="btn btn-sm btn-run run">Ejecutar</button><button class="btn btn-sm btn-alt reset">Restaurar</button></div><iframe title="Resultado" sandbox="allow-scripts allow-modals"></iframe></div></div></div>
+
+<div class="carousel-item"><div class="sl two"><div>
+<h2>Cómo leer un diagrama de flujo</h2>
+<p>Cada símbolo tiene su equivalente en código. El programa se lee de arriba abajo, siguiendo las flechas.</p>
+<table class="table table-bordered align-middle">
+<thead><tr><th>Símbolo</th><th>Significa</th><th>En JavaScript</th></tr></thead>
+<tbody>
+<tr><td>Óvalo</td><td>Inicio / Fin</td><td>Principio y final del <code>&lt;script&gt;</code></td></tr>
+<tr><td>Paralelogramo</td><td>Entrada o salida</td><td><code>prompt()</code> · <code>alert()</code> · <code>innerHTML</code></td></tr>
+<tr><td>Rectángulo</td><td>Proceso o cálculo</td><td><code>total = cantidad * precio;</code></td></tr>
+<tr><td>Rombo</td><td>Pregunta Sí / No</td><td><code>if (…) { } else { }</code></td></tr>
+</tbody></table>
+<div class="tip">Cada «Pedir…» se escribe como <code>let dato = Number(prompt("…"));</code></div>
+</div><div class="fc"><small>Ejemplo: colores y formas</small><div data-fc="leyenda"></div></div></div></div>
+
+<div class="carousel-item"><div class="sl"><div>
+<h2>Entrada de datos: precio de carpetas</h2>
+<p>Cada carpeta cuesta 3 €. Pide la cantidad y muestra el total.</p>
+<ul>
+<li><code>prompt("…")</code> abre una ventana para escribir.</li>
+<li><code>Number(…)</code> convierte el texto en número.</li>
+<li><code>alert(…)</code> muestra el resultado.</li>
+</ul>
+<div class="tip ok"><b>Prueba:</b> 4 carpetas → 12 €. Cambia el precio a 5 y repite.</div>
+</div><div class="fc"><small>Algoritmo que implementa</small><div data-fc="carpetas"></div></div>
+<div class="demo" data-manual="1"><textarea spellcheck="false" aria-label="Código"><!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Carpetas</title></head>
+<body>
+  <h1>Precio de carpetas</h1>
+  <script>
+    let cantidad = Number(prompt("Cantidad"));
+    let precio = 3;
+    let total = cantidad * precio;
+    alert("Total: " + total + " €");
+  </script>
+</body>
+</html></textarea><div class="bar"><button class="btn btn-sm btn-run run">Ejecutar</button><button class="btn btn-sm btn-alt reset">Restaurar</button></div><iframe title="Resultado" sandbox="allow-scripts allow-modals"></iframe></div></div></div>
+
+<div class="carousel-item"><div class="sl"><div>
+<h2>Dos entradas: perímetro de un rectángulo</h2>
+<p>Pide la base y la altura. El perímetro es 2 × (base + altura).</p>
+<div class="tip ok"><b>Reto 1:</b> la altura está sin pedir. Sustituye el <code>0</code> por su <code>prompt</code> con <code>Number()</code>.<br><b>Prueba:</b> base 6, altura 4 → 20.</div>
+<div class="tip"><b>Reto 2:</b> cambia el programa para calcular el <b>área</b> (base × altura).</div>
+</div><div class="fc"><small>Algoritmo que implementa</small><div data-fc="perimetro"></div></div>
+<div class="demo" data-manual="1"><textarea spellcheck="false" aria-label="Código"><!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Perímetro</title></head>
+<body>
+  <h1>Perímetro de un rectángulo</h1>
+  <script>
+    let base = Number(prompt("Base"));
+    let altura = 0;   // ← pídela con prompt
+    let perimetro = 2 * (base + altura);
+    alert("Perímetro: " + perimetro);
+  </script>
+</body>
+</html></textarea><div class="bar"><button class="btn btn-sm btn-run run">Ejecutar</button><button class="btn btn-sm btn-alt reset">Restaurar</button></div><iframe title="Resultado" sandbox="allow-scripts allow-modals"></iframe></div></div></div>
+
+<div class="carousel-item"><div class="sl"><div>
+<h2>Detecta el error: texto contra número</h2>
+<p><code>prompt()</code> siempre devuelve <b>texto</b>. Si escribes 20, sumar 5 no da 25, da <code>"205"</code>.</p>
+<ul>
+<li>Ejecuta con precio 20 y mira el resultado.</li>
+<li>Corrige la línea del <code>prompt</code> con <code>Number()</code>.</li>
+<li>Comprueba que ahora sale 25.</li>
+</ul>
+<div class="tip">El diagrama es correcto: el fallo está en el código, no en el algoritmo.</div>
+</div><div class="fc"><small>Algoritmo que implementa</small><div data-fc="envio"></div></div>
+<div class="demo" data-manual="1"><textarea spellcheck="false" aria-label="Código"><!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Envío</title></head>
+<body>
+  <h1>Precio con envío</h1>
+  <script>
+    let precio = prompt("Precio del producto");
+    let total = precio + 5;
+    alert("Total: " + total);
+  </script>
+</body>
+</html></textarea><div class="bar"><button class="btn btn-sm btn-run run">Ejecutar</button><button class="btn btn-sm btn-alt reset">Restaurar</button></div><iframe title="Resultado" sandbox="allow-scripts allow-modals"></iframe></div></div></div>
+
+<div class="carousel-item"><div class="sl"><div>
+<h2>Tomar una decisión: if … else</h2>
+<p>Se permite el acceso a partir de los 12 años. El rombo tiene dos salidas: <code>if</code> es el camino <b>Sí</b> y <code>else</code> el camino <b>No</b>.</p>
+<p><code>&lt;</code> menor · <code>&gt;</code> mayor · <code>&lt;=</code> · <code>&gt;=</code> · <code>===</code> igual · <code>!==</code> distinto</p>
+<div class="tip"><b>Error típico:</b> escribir <code>=</code> en vez de <code>===</code>. Un solo <code>=</code> guarda un valor, tres comparan.</div>
+<div class="tip ok"><b>Pruebas:</b> edad 11 → denegado; edad 12 → permitido.</div>
+</div><div class="fc"><small>Algoritmo que implementa</small><div data-fc="acceso"></div></div>
+<div class="demo" data-manual="1"><textarea spellcheck="false" aria-label="Código"><!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Acceso</title></head>
+<body>
+  <h1>Control de acceso</h1>
+  <script>
+    let edad = Number(prompt("Edad"));
+    if (edad >= 12) {
+      alert("Acceso permitido");
+    } else {
+      alert("Acceso denegado");
+    }
+  </script>
+</body>
+</html></textarea><div class="bar"><button class="btn btn-sm btn-run run">Ejecutar</button><button class="btn btn-sm btn-alt reset">Restaurar</button></div><iframe title="Resultado" sandbox="allow-scripts allow-modals"></iframe></div></div></div>
+
+<div class="carousel-item"><div class="sl"><div>
+<h2>Varias opciones: else if</h2>
+<p>Dos rombos seguidos, tres resultados. El resultado se escribe en la página y cambia el color de fondo.</p>
+<div class="tip"><b>El orden importa:</b> se evalúa de arriba abajo y solo se ejecuta la primera condición verdadera.</div>
+<div class="tip ok"><b>Reto 3:</b> añade «HELADA» para temperaturas menores que 0. ¿Dónde debe ir?<br><b>Prueba los límites:</b> 10 y 25.</div>
+</div><div class="fc"><small>Algoritmo que implementa</small><div data-fc="temp"></div></div>
+<div class="demo" data-manual="1"><textarea spellcheck="false" aria-label="Código"><!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Temperaturas</title></head>
+<body>
+  <h1>Clasificación de temperaturas</h1>
+  <p id="resultado"></p>
+  <script>
+    let temp = Number(prompt("Temperatura en °C"));
+    let mensaje;
+    if (temp < 10) {
+      mensaje = "FRÍA";
+      document.body.style.background = "#8cb4ff";
+    } else if (temp <= 25) {
+      mensaje = "TEMPLADA";
+      document.body.style.background = "#9be0a5";
+    } else {
+      mensaje = "CALIENTE";
+      document.body.style.background = "#ffb070";
+    }
+    document.getElementById("resultado").innerHTML = temp + " °C: " + mensaje;
+  </script>
+</body>
+</html></textarea><div class="bar"><button class="btn btn-sm btn-run run">Ejecutar</button><button class="btn btn-sm btn-alt reset">Restaurar</button></div><iframe title="Resultado" sandbox="allow-scripts allow-modals"></iframe></div></div></div>
+
+<div class="carousel-item"><div class="sl"><div>
+<h2>Combinar condiciones: &amp;&amp; y ||</h2>
+<table class="table table-bordered">
+<thead><tr><th>Operador</th><th>Se lee</th><th>Verdadero cuando…</th></tr></thead>
+<tbody><tr><td><code>&amp;&amp;</code></td><td>Y</td><td>se cumplen <b>las dos</b></td></tr>
+<tr><td><code>||</code></td><td>O</td><td>se cumple <b>una</b> al menos</td></tr>
+<tr><td><code>!</code></td><td>NO</td><td>la condición es falsa</td></tr></tbody></table>
+<div class="tip ok"><b>Reto 4:</b> cambia <code>&amp;&amp;</code> por <code>||</code> y prueba con edad 5. ¿Qué ocurre y por qué?</div>
+</div><div class="fc"><small>Algoritmo que implementa</small><div data-fc="juvenil"></div></div>
+<div class="demo" data-manual="1"><textarea spellcheck="false" aria-label="Código"><!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Entrada juvenil</title></head>
+<body>
+  <h1>Tarifa de entrada</h1>
+  <script>
+    let edad = Number(prompt("Edad"));
+    if (edad >= 12 && edad <= 17) {
+      alert("Entrada juvenil");
+    } else {
+      alert("Otra tarifa");
+    }
+  </script>
+</body>
+</html></textarea><div class="bar"><button class="btn btn-sm btn-run run">Ejecutar</button><button class="btn btn-sm btn-alt reset">Restaurar</button></div><iframe title="Resultado" sandbox="allow-scripts allow-modals"></iframe></div></div></div>
+
+<div class="carousel-item"><div class="sl"><div>
+<h2>Una web con entrada y botón</h2>
+<p>Mismo algoritmo de temperaturas, pero ahora con una caja de texto y un botón en la página, sin ventanas emergentes.</p>
+<ul>
+<li><code>&lt;input id="entrada"&gt;</code> es la caja y <code>.value</code> lee lo escrito.</li>
+<li><code>onclick="clasificar()"</code> ejecuta la función al pulsar.</li>
+<li><code>function</code> agrupa las instrucciones con nombre.</li>
+</ul>
+<div class="tip ok"><b>Reto 5:</b> avisa si lo escrito no es un número con <code>isNaN(temp)</code>.</div>
+</div><div class="fc"><small>Algoritmo que implementa</small><div data-fc="temp"></div></div>
+<div class="demo"><textarea spellcheck="false" aria-label="Código"><!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Temperaturas web</title></head>
+<body>
+  <h1>Clasificador de temperaturas</h1>
+  <input id="entrada" type="number" placeholder="Temperatura en °C">
+  <button onclick="clasificar()">Clasificar</button>
+  <p id="resultado">Escribe un número y pulsa el botón</p>
+  <script>
+    function clasificar() {
+      let temp = Number(document.getElementById("entrada").value);
+      let mensaje;
+      if (temp < 10) {
+        mensaje = "FRÍA";
+      } else if (temp <= 25) {
+        mensaje = "TEMPLADA";
+      } else {
+        mensaje = "CALIENTE";
+      }
+      document.getElementById("resultado").innerHTML = mensaje;
+    }
+  </script>
+</body>
+</html></textarea><div class="bar"><button class="btn btn-sm btn-run run">Ejecutar</button><button class="btn btn-sm btn-alt reset">Restaurar</button></div><iframe title="Resultado" sandbox="allow-scripts allow-modals"></iframe></div></div></div>
+
+<div class="carousel-item"><div class="sl solo"><div>
+<h2>Prueba tu código en editores online</h2>
+<p>Sirven para practicar desde cualquier ordenador, sin instalar nada. Cuando algo te salga bien, cópialo a tu proyecto de VS Code.</p>
+<table class="table table-bordered align-middle">
+<thead><tr><th>Editor</th><th>Qué permite</th><th>Enlace</th></tr></thead>
+<tbody>
+<tr><td><b>W3Schools Tryit</b></td><td>Escribes HTML, CSS y JS en un solo cuadro y ves el resultado al lado. Muy sencillo para empezar.</td><td><a href="https://www.w3schools.com/html/tryit.asp?filename=tryhtml_default" target="_blank" rel="noopener">w3schools.com/html/tryit.asp</a></td></tr>
+<tr><td><b>CodePen</b></td><td>Paneles separados de HTML, CSS y JS con vista previa inmediata.</td><td><a href="https://codepen.io/pen/" target="_blank" rel="noopener">codepen.io/pen</a></td></tr>
+<tr><td><b>JSFiddle</b></td><td>Igual: HTML, CSS y JS por separado, con consola.</td><td><a href="https://jsfiddle.net/" target="_blank" rel="noopener">jsfiddle.net</a></td></tr>
+<tr><td><b>Playcode</b></td><td>Proyecto con archivos, parecido a VS Code en el navegador.</td><td><a href="https://playcode.io/" target="_blank" rel="noopener">playcode.io</a></td></tr>
+<tr><td><b>StackBlitz</b></td><td>Entorno de desarrollo completo en el navegador.</td><td><a href="https://stackblitz.com/" target="_blank" rel="noopener">stackblitz.com</a></td></tr>
+</tbody></table>
+<div class="tip">Algunos editores bloquean <code>alert()</code> y <code>prompt()</code>. Si no te aparecen las ventanas, escribe el resultado en la página con <code>innerHTML</code> o mira <code>console.log()</code>.</div>
+<div class="tip ok">Para guardar tu trabajo en algunos editores hace falta una cuenta. Pide permiso a tu profesor antes de registrarte y copia siempre tu código a un archivo.</div>
+</div></div></div>
+
+<div class="carousel-item"><div class="sl solo"><div>
+<h2>Retos para tu VS Code</h2>
+<p>Dibuja primero el diagrama en papel y después escribe el código. Guarda cada reto en una carpeta distinta.</p>
+<table class="table table-bordered align-middle">
+<thead><tr><th>Reto</th><th>Problema</th><th>Estructura</th></tr></thead>
+<tbody>
+<tr><td>A · Descuento</td><td>Pide un precio y una cantidad; muestra el total con un 10 % de descuento.</td><td>Entrada + cálculo</td></tr>
+<tr><td>B · Edad</td><td>Pide una edad y muestra «MENOR» o «MAYOR DE EDAD».</td><td><code>if … else</code></td></tr>
+<tr><td>C · Nota</td><td>Pide una nota y muestra Suspenso, Aprobado, Notable o Sobresaliente.</td><td><code>else if</code></td></tr>
+<tr><td>D · Semáforo</td><td>Pide un número del 1 al 3 y pon el fondo de la página en rojo, amarillo o verde.</td><td><code>else if</code> + color</td></tr>
+<tr><td>E · Tu idea</td><td>Inventa un problema con tres resultados y resuélvelo.</td><td>Libre</td></tr>
+</tbody></table>
+<p><span class="pill">Falta una llave } o un paréntesis )</span><span class="pill">= en vez de ===</span><span class="pill">Mayúsculas: Number ≠ number</span><span class="pill">Texto sin comillas</span><span class="pill">Olvidar Number()</span></p>
+<div class="tip">Si no funciona, abre la consola con <kbd>F12</kbd>: el navegador indica la línea del error.</div>
+</div></div></div>
+
+<div class="carousel-item"><div class="sl solo"><div>
+<h2>¿Cómo se evalúa?</h2>
+<p>Estos retos trabajan la competencia específica de <b>programación y desarrollo de aplicaciones sencillas</b> de Tecnología y Digitalización de 3.º ESO: analizar y diseñar algoritmos con estructuras de control y llevarlos a código que funcione.</p>
+<table class="table table-bordered">
+<thead><tr><th>Qué se observa</th><th>Insuficiente</th><th>Suficiente</th><th>Notable</th><th>Sobresaliente</th></tr></thead>
+<tbody>
+<tr><td>Diagrama de flujo</td><td>Faltan símbolos</td><td>Símbolos correctos, errores en el flujo</td><td>Correcto y completo</td><td>Correcto y explicado</td></tr>
+<tr><td>Entrada y salida de datos</td><td>No lee datos</td><td>Lee y muestra con ayuda</td><td>Lee, convierte con <code>Number()</code> y muestra</td><td>Además valida lo escrito</td></tr>
+<tr><td>Condicionales</td><td>No funcionan</td><td><code>if</code> y <code>else</code></td><td><code>else if</code> y <code>&amp;&amp;</code>/<code>||</code></td><td>Elige y justifica la estructura</td></tr>
+<tr><td>Programa y VS Code</td><td>No se ejecuta</td><td>Se ejecuta con ayuda</td><td>Funciona solo y corrige errores</td><td>Añade mejoras propias</td></tr>
+</tbody></table>
+<p class="small text-secondary">Contrasta la redacción exacta de los criterios con la Orden de currículo vigente de Andalucía antes de compartirla con el alumnado.</p>
+<div class="tip ok"><b>Autoevaluación:</b> ¿mi diagrama coincide con mi código? ¿probé los valores límite? ¿convertí los datos con <code>Number()</code>?</div>
+</div></div></div>
+
+</div></div></div>
+
+<div class="ctrl">
+<button type="button" class="nav" data-bs-target="#tut" data-bs-slide="prev">Anterior</button>
+<div class="carousel-indicators" id="dots"></div>
+<button type="button" class="nav" data-bs-target="#tut" data-bs-slide="next">Siguiente</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ---------- Diagramas de flujo (SVG) ---------- */
+const COL={o:"#eef3f8",io:"#fff3dc",p:"#e6f2e8",d:"#fde9ee"},INK="#1b2a41";
+function shape(k,x,y,w,h,t){
+  let s="";
+  if(k==="o")s=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}"/>`;
+  if(k==="p")s=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}"/>`;
+  if(k==="io")s=`<polygon points="${x-w/2+10},${y-h/2} ${x+w/2+10},${y-h/2} ${x+w/2-10},${y+h/2} ${x-w/2-10},${y+h/2}"/>`;
+  if(k==="d")s=`<polygon points="${x},${y-h/2} ${x+w/2},${y} ${x},${y+h/2} ${x-w/2},${y}"/>`;
+  const L=t.split("|"),fs=k==="d"?12:13,y0=y-(L.length-1)*8+4;
+  const tx=L.map((l,i)=>`<tspan x="${x}" y="${y0+i*16}">${l}</tspan>`).join("");
+  return `<g fill="${COL[k]}" stroke="${INK}" stroke-width="1.5">${s}</g><text text-anchor="middle" font-size="${fs}" fill="${INK}" font-family="Lexend,sans-serif">${tx}</text>`;
+}
+const ln=(x1,y1,x2,y2,a=true)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="1.5"${a?' marker-end="url(#ar)"':""}/>`;
+const lab=(x,y,t)=>`<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="#d81b5a" font-family="Lexend,sans-serif">${t}</text>`;
+function svg(w,h,body){return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Diagrama de flujo"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker></defs>${body}</svg>`;}
+function linear(items){
+  const st=52,h=Math.max(...items.map(i=>i[1].split("|").length))>1?40:34;let b="";
+  items.forEach((it,i)=>{const y=24+i*st;b+=(i?ln(130,y-st+h/2,130,y-h/2):"")+shape(it[0],130,y,190,h,it[1]);});
+  return svg(280,24+items.length*st,b);
+}
+function decision(pre,q,yes,no){
+  let b="",y=24;
+  pre.forEach((it,i)=>{b+=(i?ln(150,y-52+17,150,y-17):"")+shape(it[0],150,y,190,34,it[1]);y+=52;});
+  const dy=y+14;b+=ln(150,y-52+17,150,dy-34)+shape("d",150,dy,170,68,q);
+  const by=dy+85;
+  b+=ln(65,dy,65,by-18)+ln(235,dy,235,by-18)+lab(40,dy-6,"Sí")+lab(240,dy-6,"No");
+  b+=shape("io",65,by,120,36,yes)+shape("io",235,by,120,36,no);
+  b+=ln(65,by+18,65,by+40,false)+ln(235,by+18,235,by+40,false)+ln(65,by+40,235,by+40,false)+ln(150,by+40,150,by+56);
+  b+=shape("o",150,by+74,120,34,"Fin");
+  return svg(300,by+96,b);
+}
+function temp(){
+  let b=ln(270,151,270,345,false);
+  b+=shape("o",110,24,150,32,"Inicio")+ln(110,40,110,58)+shape("io",110,76,160,34,"Leer temperatura")+ln(110,93,110,112);
+  b+=shape("d",110,146,150,64,"temp &lt; 10")+ln(185,146,215,146)+lab(190,138,"Sí")+shape("io",270,146,110,34,"Mostrar FRÍA");
+  b+=ln(110,178,110,208)+lab(116,198,"No")+shape("d",110,240,150,64,"temp &lt;= 25")+ln(185,240,215,240)+lab(190,232,"Sí")+shape("io",270,240,110,34,"Mostrar|TEMPLADA");
+  b+=ln(110,272,110,300)+lab(116,292,"No")+shape("io",110,318,150,34,"Mostrar CALIENTE");
+  b+=ln(110,335,110,345,false)+ln(270,345,110,345,false)+ln(110,345,110,364)+shape("o",110,380,100,32,"Fin");
+  return svg(340,404,b);
+}
+const FC={
+ leyenda:()=>linear([["o","Inicio / Fin"],["io","Entrada o salida"],["p","Proceso"]])+decision([],"Pregunta","Camino Sí","Camino No"),
+ carpetas:()=>linear([["o","Inicio"],["io","Pedir cantidad"],["p","precio = 3"],["p","total = cantidad * precio"],["io","Mostrar total"],["o","Fin"]]),
+ perimetro:()=>linear([["o","Inicio"],["io","Pedir base"],["io","Pedir altura"],["p","perimetro =|2 * (base + altura)"],["io","Mostrar perímetro"],["o","Fin"]]),
+ envio:()=>linear([["o","Inicio"],["io","Pedir precio"],["p","total = precio + 5"],["io","Mostrar total"],["o","Fin"]]),
+ acceso:()=>decision([["o","Inicio"],["io","Pedir edad"]],"¿edad &gt;= 12?","Mostrar|“Acceso permitido”","Mostrar|“Acceso denegado”"),
+ juvenil:()=>decision([["o","Inicio"],["io","Pedir edad"]],"¿edad &gt;= 12|y edad &lt;= 17?","Mostrar|“Entrada juvenil”","Mostrar|“Otra tarifa”"),
+ temp
+};
+document.querySelectorAll("[data-fc]").forEach(e=>e.innerHTML=FC[e.dataset.fc]());
+document.querySelector('[data-fc="leyenda"]').parentElement.style.overflow="auto";
+
+/* ---------- Editor y ejecución ---------- */
+const car=document.getElementById("tut"),items=[...car.querySelectorAll(".carousel-item")],dots=document.getElementById("dots");
+items.forEach((_,i)=>{const b=document.createElement("button");b.type="button";b.dataset.bsTarget="#tut";b.dataset.bsSlideTo=i;b.setAttribute("aria-label","Diapositiva "+(i+1));if(!i)b.className="active";dots.appendChild(b);});
+const build=d=>d.querySelector("textarea").value;
+const idle=d=>{d.querySelector("iframe").srcdoc='<body style="font-family:sans-serif;color:#555;padding:14px">Pulsa <b>Ejecutar</b> para probar el programa.</body>';};
+const run=d=>d.querySelector("iframe").srcdoc=build(d);
+document.querySelectorAll(".demo").forEach(d=>{
+  const ta=d.querySelector("textarea");ta.dataset.orig=ta.value;
+  d.querySelector(".run").onclick=()=>run(d);
+  d.querySelector(".reset").onclick=()=>{ta.value=ta.dataset.orig;run(d);};
+});
+function refresh(){
+  const idx=items.findIndex(i=>i.classList.contains("active"));
+  document.getElementById("count").textContent=(idx+1)+" / "+items.length;
+  items.forEach((it,i)=>it.querySelectorAll(".demo").forEach(d=>{
+    if(i!==idx)d.querySelector("iframe").srcdoc="";
+    else if(d.dataset.manual)idle(d);else run(d);
+  }));
+}
+car.addEventListener("slid.bs.carousel",refresh);refresh();
+</script>
+</body>
+</html>
