@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programaciones 2026-2027</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #17354d;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+            border-top: 5px solid var(--color);
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: var(--color);
+            margin-top: 0;
+        }
+
+        a {
+            display: block;
+            padding: 15px;
+            margin: 12px 0;
+            background: #f1f5f9;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        a:hover, a:focus-visible {
+            background: var(--color);
+            color: white;
+        }
+
+        a::after {
+            content: "→";
+            float: right;
+        }
+
+        .cyr {
+            --color: #2563eb;
+        }
+
+        .tyd {
+            --color: #16805d;
+        }
+
+        .tic {
+            --color: #9333ea;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>IES Campo de Tejada</h1>
+        <p>Programaciones · Curso 2026-2027</p>
+    </header>
+
+    <main>
+
+        <section class="cyr">
+            <h2>Computación y Robótica</h2>
+
+            <a href="./CyR/1ESO.html">1.º ESO</a>
+            <a href="./CyR/2ESO.html">2.º ESO</a>
+            <a href="./CyR/3ESO.html">3.º ESO</a>
+        </section>
+
+        <section class="tyd">
+            <h2>Tecnología y Digitalización</h2>
+
+            <a href="./TyD/2ESO.html">2.º ESO</a>
+            <a href="./TyD/3ESO.html">3.º ESO</a>
+        </section>
+
+        <section class="tic">
+            <h2>Tecnologías de la Información y la Comunicación I</h2>
+
+            <a href="./tic/1BACH.html">1.º Bachillerato</a>
+        </section>
+
+    </main>
+
+    <footer>
+        Departamento de Tecnología · Curso 2026-2027
+    </footer>
+
+</body>
+</html>
